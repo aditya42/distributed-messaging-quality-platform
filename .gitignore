@@ -1,0 +1,10 @@
+target/
+.idea/
+.vscode/
+*.iml
+*.log
+.env
+.DS_Store
+__pycache__/
+allure-results/
+allure-report/
