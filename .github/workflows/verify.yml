@@ -1,0 +1,55 @@
+name: Messaging quality
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  broker-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      PACT_DO_NOT_TRACK: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - run: docker compose --profile verify config --quiet
+      - name: Test the evidence checks
+        run: python3 -m unittest -v scripts.test_evidence
+      - name: Verify messaging contracts, delivery and reports with Testcontainers
+        run: make verify
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: messaging-quality-evidence
+          if-no-files-found: error
+          retention-days: 14
+          path: |
+            target/allure-results/
+            target/pacts/
+            target/*-reports/TEST-*.xml
+            target/evidence.*
+            target/verification.json
+  compose-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: make demo
+      - uses: actions/upload-artifact@v4
+        with:
+          name: compose-smoke-order
+          if-no-files-found: error
+          retention-days: 14
+          path: target/smoke-order.json
+      - if: failure()
+        run: |
+          docker compose ps -a
+          docker compose logs --tail 100
+      - if: always()
+        run: docker compose down -v

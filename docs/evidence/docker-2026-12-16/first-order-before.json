@@ -1,0 +1,36 @@
+{
+  "order": {
+    "schemaVersion": 1,
+    "type": "ORDER_CREATED",
+    "eventId": "4781fdb7-5240-4bff-9576-749a95001897",
+    "orderId": "99a15568-63bd-4129-945c-b152098f2e3e",
+    "correlationId": "smoke-99a15568-63bd-4129-945c-b152098f2e3e",
+    "createdAtMs": 1797412693937,
+    "sku": "MUG-07",
+    "quantity": 2,
+    "unitPriceCents": 1095,
+    "totalCents": 2190
+  },
+  "inventory": {
+    "eventId": "4781fdb7-5240-4bff-9576-749a95001897",
+    "correlationId": "smoke-99a15568-63bd-4129-945c-b152098f2e3e",
+    "sku": "MUG-07",
+    "quantity": 2,
+    "partition": 1,
+    "offset": 0,
+    "appliedMs": 1797412699446
+  },
+  "payment": {
+    "eventId": "4781fdb7-5240-4bff-9576-749a95001897",
+    "correlationId": "smoke-99a15568-63bd-4129-945c-b152098f2e3e",
+    "totalCents": 2190,
+    "status": "AUTHORIZED",
+    "appliedMs": 1797412697656,
+    "deliveries": 1
+  },
+  "verdict": "LATE",
+  "latencyMs": 5509,
+  "issues": [
+    "latency.exceeded"
+  ]
+}

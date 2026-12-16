@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relay · Messaging quality</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="data:,">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+<header><div class="shell top">
+  <div class="brand"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32">
+    <rect width="32" height="32" rx="9" fill="#3547cf"/><path d="M6 12h8l4 8h8M6 20h6m8-8h6" stroke="white" stroke-width="2.6" fill="none"/><circle r="2" cx="6" cy="12" fill="white"/><circle r="2" cx="26" cy="20" fill="white"/></svg>
+    Relay<span>Messaging quality</span></div>
+  <div class="connection"><i id="led"></i><span id="live">Connecting</span></div>
+</div></header>
+<main class="shell">
+  <div class="intro">
+    <div><h1>Order reconciliation</h1><p>Compare each order with its inventory reservation and simulated payment.</p></div>
+    <div class="actions"><a href="/api/quality" download="quality.json">Export JSON</a><button id="send">＋ Send test order</button></div>
+  </div>
+  <div role="status" id="notice" hidden></div>
+  <section class="metrics" aria-label="Latest orders">
+    <article><label>Orders checked</label><strong id="sampled">–</strong><small>Latest 50 orders</small></article>
+    <article><label>Passed</label><strong id="passed">–</strong><small id="pending">Awaiting results</small></article>
+    <article><label>Exceptions</label><strong id="failed">–</strong><small>Late, overdue or inconsistent</small></article>
+    <article><label>P95 latency</label><strong id="p95">–</strong><small id="target">Both consumers</small></article>
+  </section>
+  <div class="workspace">
+    <section class="list panel">
+      <div class="bar"><h2>Order activity</h2>
+        <select id="filter" aria-label="Filter verdicts"><option value="all">All results</option><option value="pass">Passed</option><option value="pending">Pending</option><option value="issues">Exceptions</option></select>
+      </div>
+      <div class="scroll">
+        <table><thead><tr><th>Order ID</th><th>SKU</th><th>Amount</th><th>Latency</th><th>Verdict</th></tr></thead><tbody id="rows"></tbody></table>
+        <div id="empty" class="empty">Connecting to the API…</div>
+      </div>
+      <footer><span id="unsent"></span><span id="retries"></span></footer>
+    </section>
+    <aside class="panel"><div class="bar"><h2>Delivery trace</h2><span id="verdict"></span></div>
+      <div id="trace" aria-live="polite"><div class="empty">Select an order to see its delivery records.</div></div>
+    </aside>
+  </div>
+  <p class="foot">Inventory via Kafka and PostgreSQL · Payments via ActiveMQ Artemis and MongoDB · Refreshes every 3 seconds</p>
+</main>
+</body></html>

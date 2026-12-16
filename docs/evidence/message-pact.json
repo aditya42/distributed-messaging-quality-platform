@@ -1,0 +1,48 @@
+{
+  "consumer": {
+    "name": "OrderProjections"
+  },
+  "messages": [
+    {
+      "contents": {
+        "correlationId": "trace-7",
+        "createdAtMs": 1785000000000,
+        "eventId": "aaac2662-d713-4378-8023-02091b765c5e",
+        "orderId": "90d12595-c01e-45e7-8bde-abc623ad8ca0",
+        "quantity": 2,
+        "schemaVersion": 1,
+        "sku": "BOOK",
+        "totalCents": 1000,
+        "type": "ORDER_CREATED",
+        "unitPriceCents": 500
+      },
+      "description": "a v1 order for two books",
+      "matchingRules": {
+        "body": {
+          "$.createdAtMs": {
+            "combine": "AND",
+            "matchers": [
+              {
+                "match": "integer"
+              }
+            ]
+          }
+        }
+      },
+      "metaData": {
+        "contentType": "application/json"
+      }
+    }
+  ],
+  "metadata": {
+    "pact-jvm": {
+      "version": "4.6.17"
+    },
+    "pactSpecification": {
+      "version": "3.0.0"
+    }
+  },
+  "provider": {
+    "name": "OrderService"
+  }
+}

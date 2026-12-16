@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Order created v1",
+  "description": "Both consumers require the same event. Validation of the total, source order, transport key and trace happens in Java.",
+  "type": "object",
+  "required": ["schemaVersion", "type", "eventId", "orderId", "createdAtMs", "correlationId", "sku", "quantity", "unitPriceCents", "totalCents"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "type": {"const": "ORDER_CREATED"},
+    "eventId": {"type": "string", "format": "uuid"},
+    "orderId": {"type": "string", "format": "uuid"},
+    "createdAtMs": {"type": "integer", "minimum": 1},
+    "correlationId": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"},
+    "sku": {"type": "string", "pattern": "^[A-Z0-9][A-Z0-9_-]{0,47}$"},
+    "quantity": {"type": "integer", "minimum": 1, "maximum": 10000},
+    "unitPriceCents": {"type": "integer", "minimum": 1, "maximum": 100000000},
+    "totalCents": {"type": "integer", "minimum": 1, "maximum": 1000000000000}
+  },
+  "additionalProperties": true
+}

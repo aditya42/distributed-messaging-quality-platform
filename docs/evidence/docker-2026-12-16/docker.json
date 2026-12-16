@@ -1,0 +1,148 @@
+{
+  "docker": "28.5.2",
+  "compose": "2.39.4",
+  "platform": "linux/amd64",
+  "emulated": true,
+  "testcontainers": {
+    "version": "1.21.4",
+    "containers": [
+      {
+        "image": "apache/activemq-artemis:2.40.0-alpine",
+        "imageId": "sha256:21c011968c78d96c12f39136c2cd0880d0d6c0e9ee276e0057edf894b380c983",
+        "started": "2026-12-16T09:09:12.121097616Z"
+      },
+      {
+        "image": "apache/kafka:3.9.1",
+        "imageId": "sha256:44a48f9d78af26959fa4d61accb9be35f939a79bfdae05cad6df4baca8e22eeb",
+        "started": "2026-12-16T09:09:12.112405951Z"
+      },
+      {
+        "image": "mongo:7.0.14",
+        "imageId": "sha256:aa051a3dd4f7afb41647804a8143e6305b22450d30208d6511f687353d127243",
+        "started": "2026-12-16T09:09:12.109801008Z"
+      },
+      {
+        "image": "postgres:16-alpine",
+        "imageId": "sha256:f67ed0fd71923a18e1e67a6a1a3592056b3b85616fdff9c8dc17ef2ea0ebc729",
+        "started": "2026-12-16T09:09:12.125206989Z"
+      },
+      {
+        "image": "testcontainers/ryuk:0.12.0",
+        "imageId": "sha256:a926383422af308b62b39b3c3527fb4af09cb99fcae506e07c6b6429b513792d",
+        "started": "2026-12-16T09:09:08.665690429Z"
+      }
+    ],
+    "containersAfterCleanup": 0
+  },
+  "initialComposeServices": {
+    "app": {
+      "image": "messaging-quality-app",
+      "imageId": "sha256:845783ef82d1564a6d31da78f1baf37250b8ebf069d21e2ef0c40fda2d00048e",
+      "started": "2026-12-16T09:15:40.588899386Z",
+      "health": "healthy"
+    },
+    "artemis": {
+      "image": "apache/activemq-artemis:2.40.0-alpine",
+      "imageId": "sha256:21c011968c78d96c12f39136c2cd0880d0d6c0e9ee276e0057edf894b380c983",
+      "started": "2026-12-16T09:14:56.614383992Z",
+      "health": "healthy"
+    },
+    "kafka": {
+      "image": "apache/kafka:3.9.1",
+      "imageId": "sha256:44a48f9d78af26959fa4d61accb9be35f939a79bfdae05cad6df4baca8e22eeb",
+      "started": "2026-12-16T09:13:38.104284564Z",
+      "health": "healthy"
+    },
+    "mongo": {
+      "image": "mongo:7.0.14",
+      "imageId": "sha256:aa051a3dd4f7afb41647804a8143e6305b22450d30208d6511f687353d127243",
+      "started": "2026-12-16T09:13:38.101291601Z",
+      "health": "healthy"
+    },
+    "postgres": {
+      "image": "postgres:16-alpine",
+      "imageId": "sha256:f67ed0fd71923a18e1e67a6a1a3592056b3b85616fdff9c8dc17ef2ea0ebc729",
+      "started": "2026-12-16T09:13:38.112716046Z",
+      "health": "healthy"
+    }
+  },
+  "freshCompose": {
+    "project": "lab-fresh",
+    "events": [
+      {
+        "timeUTC": "2026-12-16T09:19:25+00:00",
+        "action": "start",
+        "service": "postgres",
+        "image": "postgres:16-alpine"
+      },
+      {
+        "timeUTC": "2026-12-16T09:19:26+00:00",
+        "action": "start",
+        "service": "kafka",
+        "image": "apache/kafka:3.9.1"
+      },
+      {
+        "timeUTC": "2026-12-16T09:19:26+00:00",
+        "action": "start",
+        "service": "mongo",
+        "image": "mongo:7.0.14"
+      },
+      {
+        "timeUTC": "2026-12-16T09:19:26+00:00",
+        "action": "start",
+        "service": "artemis",
+        "image": "apache/activemq-artemis:2.40.0-alpine"
+      },
+      {
+        "timeUTC": "2026-12-16T09:19:50+00:00",
+        "action": "health_status: healthy",
+        "service": "mongo",
+        "image": "mongo:7.0.14"
+      },
+      {
+        "timeUTC": "2026-12-16T09:19:52+00:00",
+        "action": "health_status: healthy",
+        "service": "postgres",
+        "image": "postgres:16-alpine"
+      },
+      {
+        "timeUTC": "2026-12-16T09:20:51+00:00",
+        "action": "health_status: healthy",
+        "service": "artemis",
+        "image": "apache/activemq-artemis:2.40.0-alpine"
+      },
+      {
+        "timeUTC": "2026-12-16T09:21:01+00:00",
+        "action": "health_status: healthy",
+        "service": "kafka",
+        "image": "apache/kafka:3.9.1"
+      },
+      {
+        "timeUTC": "2026-12-16T09:21:04+00:00",
+        "action": "start",
+        "service": "app",
+        "image": "lab-fresh-app"
+      },
+      {
+        "timeUTC": "2026-12-16T09:22:48+00:00",
+        "action": "health_status: healthy",
+        "service": "app",
+        "image": "lab-fresh-app"
+      }
+    ],
+    "createdVolumes": 4,
+    "orderTargetMs": 5000,
+    "applicationJvmOptions": "-XX:TieredStopAtLevel=1",
+    "smokeExitCode": 0,
+    "browser": {
+      "engine": "Chromium",
+      "version": "156.0.8078.79",
+      "exitCode": 0,
+      "viewportWidthsPx": [
+        1380,
+        390
+      ],
+      "result": "Dashboard passed submission, replay, filtering, export and responsive layout checks."
+    }
+  }
+}

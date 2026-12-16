@@ -1,0 +1,187 @@
+{
+  "verdict": "PASS",
+  "tests": 28,
+  "allureResults": 28,
+  "allureStatuses": {
+    "passed": 28
+  },
+  "execution": {
+    "mode": "testcontainers",
+    "exitCode": 0
+  },
+  "suites": {
+    "ConsumerTest": {
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "OrderContractTest": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "QualityReportTest": {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "MessagingIT": {
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "OrderProviderIT": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "problems": [],
+  "cases": [
+    {
+      "suite": "ConsumerTest",
+      "case": "rejectsDuplicateJsonKeysAndTrailingValues",
+      "status": "pass"
+    },
+    {
+      "suite": "ConsumerTest",
+      "case": "rejectsKeyOrCorrelationMismatchBeforeWriting",
+      "status": "pass"
+    },
+    {
+      "suite": "ConsumerTest",
+      "case": "rejectsMalformedPayloads(String)[1]",
+      "status": "pass"
+    },
+    {
+      "suite": "ConsumerTest",
+      "case": "rejectsMalformedPayloads(String)[2]",
+      "status": "pass"
+    },
+    {
+      "suite": "ConsumerTest",
+      "case": "rejectsMalformedPayloads(String)[3]",
+      "status": "pass"
+    },
+    {
+      "suite": "ConsumerTest",
+      "case": "rejectsMalformedPayloads(String)[4]",
+      "status": "pass"
+    },
+    {
+      "suite": "ConsumerTest",
+      "case": "rejectsMalformedPayloads(String)[5]",
+      "status": "pass"
+    },
+    {
+      "suite": "ConsumerTest",
+      "case": "firstPaymentFailurePropagatesForBrokerRollback",
+      "status": "pass"
+    },
+    {
+      "suite": "ConsumerTest",
+      "case": "preservesPartitionAndOffset",
+      "status": "pass"
+    },
+    {
+      "suite": "ConsumerTest",
+      "case": "rejectsUnknownVersion",
+      "status": "pass"
+    },
+    {
+      "suite": "ConsumerTest",
+      "case": "rejectsInconsistentTotalAndFractionalQuantities",
+      "status": "pass"
+    },
+    {
+      "suite": "ConsumerTest",
+      "case": "roundTripWithExtraField",
+      "status": "pass"
+    },
+    {
+      "suite": "OrderContractTest",
+      "case": "sharedConsumerAcceptsContract(List)",
+      "status": "pass"
+    },
+    {
+      "suite": "QualityReportTest",
+      "case": "flagsEveryMismatch",
+      "status": "pass"
+    },
+    {
+      "suite": "QualityReportTest",
+      "case": "pendingBecomesOverdue",
+      "status": "pass"
+    },
+    {
+      "suite": "QualityReportTest",
+      "case": "slowestProjectionDefinesLatency",
+      "status": "pass"
+    },
+    {
+      "suite": "MessagingIT",
+      "case": "orderReachesBothStoresWithOriginalTraceAndAmount",
+      "status": "pass"
+    },
+    {
+      "suite": "MessagingIT",
+      "case": "paymentListenerRestartDrainsBacklog",
+      "status": "pass"
+    },
+    {
+      "suite": "MessagingIT",
+      "case": "rollingBackTheOrderSuppressesDispatch",
+      "status": "pass"
+    },
+    {
+      "suite": "MessagingIT",
+      "case": "reconciliationExposesSingleCentDifference",
+      "status": "pass"
+    },
+    {
+      "suite": "MessagingIT",
+      "case": "duplicatePaymentIsHarmlessAndMalformedPaymentIsQuarantinedAfterThreeAttempts",
+      "status": "pass"
+    },
+    {
+      "suite": "MessagingIT",
+      "case": "keyedReplaysKeepOffsetOrderAndOriginalReservation",
+      "status": "pass"
+    },
+    {
+      "suite": "MessagingIT",
+      "case": "temporaryPublishFailureRetriesOnlyTheAffectedLane",
+      "status": "pass"
+    },
+    {
+      "suite": "MessagingIT",
+      "case": "unsupportedEventVersionCannotCreateAnInventoryRecord",
+      "status": "pass"
+    },
+    {
+      "suite": "MessagingIT",
+      "case": "invalidOrderAndInvalidTraceAreRejectedBeforeSubmission",
+      "status": "pass"
+    },
+    {
+      "suite": "MessagingIT",
+      "case": "kafkaRestartCatchesUpWithPayment",
+      "status": "pass"
+    },
+    {
+      "suite": "MessagingIT",
+      "case": "concurrentSubmissionsCreateOneLogicalOrderAndTwoDispatches",
+      "status": "pass"
+    },
+    {
+      "suite": "OrderProviderIT",
+      "case": "verifyGeneratedContract(PactVerificationContext)[1]",
+      "status": "pass"
+    }
+  ]
+}

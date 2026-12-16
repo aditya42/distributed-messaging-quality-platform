@@ -1,0 +1,254 @@
+[
+  {
+    "uuid": "80d5f1ba-f546-4502-ab48-b3715d20e5bf",
+    "name": "sharedConsumerAcceptsContract(List)",
+    "fullName": "io.github.aditya42.messaging.OrderContractTest.sharedConsumerAcceptsContract",
+    "status": "passed",
+    "stage": "finished",
+    "start": 1797412143748,
+    "stop": 1797412144262
+  },
+  {
+    "uuid": "db40d440-fe77-4ce5-9e39-76c6fd0f6f4c",
+    "name": "flagsEveryMismatch()",
+    "fullName": "io.github.aditya42.messaging.QualityReportTest.flagsEveryMismatch",
+    "status": "passed",
+    "stage": "finished",
+    "start": 1797412144367,
+    "stop": 1797412144379
+  },
+  {
+    "uuid": "697a7fef-0078-4e04-a26f-feb010b18a3d",
+    "name": "pendingBecomesOverdue()",
+    "fullName": "io.github.aditya42.messaging.QualityReportTest.pendingBecomesOverdue",
+    "status": "passed",
+    "stage": "finished",
+    "start": 1797412144382,
+    "stop": 1797412144384
+  },
+  {
+    "uuid": "3ed6498e-2b9e-42ea-87dc-0df3c99da291",
+    "name": "slowestProjectionDefinesLatency()",
+    "fullName": "io.github.aditya42.messaging.QualityReportTest.slowestProjectionDefinesLatency",
+    "status": "passed",
+    "stage": "finished",
+    "start": 1797412144386,
+    "stop": 1797412144388
+  },
+  {
+    "uuid": "a93efcb7-5d9a-4aa0-b79b-c1ad4f98857f",
+    "name": "rejectsDuplicateJsonKeysAndTrailingValues()",
+    "fullName": "io.github.aditya42.messaging.ConsumerTest.rejectsDuplicateJsonKeysAndTrailingValues",
+    "status": "passed",
+    "stage": "finished",
+    "start": 1797412144771,
+    "stop": 1797412144779
+  },
+  {
+    "uuid": "8178931b-db47-478c-888b-c7371b5e7ceb",
+    "name": "rejectsKeyOrCorrelationMismatchBeforeWriting()",
+    "fullName": "io.github.aditya42.messaging.ConsumerTest.rejectsKeyOrCorrelationMismatchBeforeWriting",
+    "status": "passed",
+    "stage": "finished",
+    "start": 1797412144784,
+    "stop": 1797412144792
+  },
+  {
+    "uuid": "0dcf1e9e-1a2c-4bd8-8552-5df438faf8af",
+    "name": "rejectsMalformedPayloads(String) [1] value=null",
+    "fullName": "io.github.aditya42.messaging.ConsumerTest.rejectsMalformedPayloads",
+    "status": "passed",
+    "stage": "finished",
+    "start": 1797412144819,
+    "stop": 1797412144827
+  },
+  {
+    "uuid": "7cb16ad9-52f1-4aa5-af54-0e96af3a6c33",
+    "name": "rejectsMalformedPayloads(String) [2] value={}",
+    "fullName": "io.github.aditya42.messaging.ConsumerTest.rejectsMalformedPayloads",
+    "status": "passed",
+    "stage": "finished",
+    "start": 1797412144834,
+    "stop": 1797412144838
+  },
+  {
+    "uuid": "40af8028-ca82-475c-9b22-39efa50238e9",
+    "name": "rejectsMalformedPayloads(String) [3] value=[]",
+    "fullName": "io.github.aditya42.messaging.ConsumerTest.rejectsMalformedPayloads",
+    "status": "passed",
+    "stage": "finished",
+    "start": 1797412144843,
+    "stop": 1797412144847
+  },
+  {
+    "uuid": "26c5e1e3-1fbb-4d28-a802-aae4941d6dde",
+    "name": "rejectsMalformedPayloads(String) [4] value=invalid",
+    "fullName": "io.github.aditya42.messaging.ConsumerTest.rejectsMalformedPayloads",
+    "status": "passed",
+    "stage": "finished",
+    "start": 1797412144854,
+    "stop": 1797412144856
+  },
+  {
+    "uuid": "8a59ed3f-5280-47aa-a25d-b963eaaaa976",
+    "name": "rejectsMalformedPayloads(String) [5] value={\"schemaVersion\":2}",
+    "fullName": "io.github.aditya42.messaging.ConsumerTest.rejectsMalformedPayloads",
+    "status": "passed",
+    "stage": "finished",
+    "start": 1797412144876,
+    "stop": 1797412144880
+  },
+  {
+    "uuid": "90cfcef0-35ec-4f41-863e-d0bb99cadac2",
+    "name": "firstPaymentFailurePropagatesForBrokerRollback()",
+    "fullName": "io.github.aditya42.messaging.ConsumerTest.firstPaymentFailurePropagatesForBrokerRollback",
+    "status": "passed",
+    "stage": "finished",
+    "start": 1797412144884,
+    "stop": 1797412144988
+  },
+  {
+    "uuid": "b0306de8-9efa-4582-96fb-c0ab65c77fa9",
+    "name": "preservesPartitionAndOffset()",
+    "fullName": "io.github.aditya42.messaging.ConsumerTest.preservesPartitionAndOffset",
+    "status": "passed",
+    "stage": "finished",
+    "start": 1797412144992,
+    "stop": 1797412145000
+  },
+  {
+    "uuid": "c9712d9d-96bc-4179-9e86-87377ca18a6d",
+    "name": "rejectsUnknownVersion()",
+    "fullName": "io.github.aditya42.messaging.ConsumerTest.rejectsUnknownVersion",
+    "status": "passed",
+    "stage": "finished",
+    "start": 1797412145004,
+    "stop": 1797412145007
+  },
+  {
+    "uuid": "f6f7a12f-8399-4b33-86a5-f6f2d4f8d80f",
+    "name": "rejectsInconsistentTotalAndFractionalQuantities()",
+    "fullName": "io.github.aditya42.messaging.ConsumerTest.rejectsInconsistentTotalAndFractionalQuantities",
+    "status": "passed",
+    "stage": "finished",
+    "start": 1797412145011,
+    "stop": 1797412145015
+  },
+  {
+    "uuid": "e0ac8687-2ee7-420e-81a4-9894dd342d11",
+    "name": "roundTripWithExtraField()",
+    "fullName": "io.github.aditya42.messaging.ConsumerTest.roundTripWithExtraField",
+    "status": "passed",
+    "stage": "finished",
+    "start": 1797412145019,
+    "stop": 1797412145024
+  },
+  {
+    "uuid": "f9485030-82af-497e-940b-a2cf262dcb5c",
+    "name": "orderReachesBothStoresWithOriginalTraceAndAmount()",
+    "fullName": "io.github.aditya42.messaging.MessagingIT.orderReachesBothStoresWithOriginalTraceAndAmount",
+    "status": "passed",
+    "stage": "finished",
+    "start": 1797412306906,
+    "stop": 1797412313542
+  },
+  {
+    "uuid": "69aeef12-2cfb-40e4-9f90-e783bfe7ff13",
+    "name": "paymentListenerRestartDrainsBacklog()",
+    "fullName": "io.github.aditya42.messaging.MessagingIT.paymentListenerRestartDrainsBacklog",
+    "status": "passed",
+    "stage": "finished",
+    "start": 1797412313590,
+    "stop": 1797412314635
+  },
+  {
+    "uuid": "18985137-7e4b-4bca-a628-1cb91a36df26",
+    "name": "rollingBackTheOrderSuppressesDispatch()",
+    "fullName": "io.github.aditya42.messaging.MessagingIT.rollingBackTheOrderSuppressesDispatch",
+    "status": "passed",
+    "stage": "finished",
+    "start": 1797412314639,
+    "stop": 1797412314832
+  },
+  {
+    "uuid": "698bf6d4-7eed-4f4a-9128-561d24c3297a",
+    "name": "reconciliationExposesSingleCentDifference()",
+    "fullName": "io.github.aditya42.messaging.MessagingIT.reconciliationExposesSingleCentDifference",
+    "status": "passed",
+    "stage": "finished",
+    "start": 1797412314835,
+    "stop": 1797412315519
+  },
+  {
+    "uuid": "59e5c6c0-dc98-4eb4-ab53-c6e1df63efbf",
+    "name": "duplicatePaymentIsHarmlessAndMalformedPaymentIsQuarantinedAfterThreeAttempts()",
+    "fullName": "io.github.aditya42.messaging.MessagingIT.duplicatePaymentIsHarmlessAndMalformedPaymentIsQuarantinedAfterThreeAttempts",
+    "status": "passed",
+    "stage": "finished",
+    "start": 1797412315524,
+    "stop": 1797412317940
+  },
+  {
+    "uuid": "769605f5-4bb3-4253-b79d-35a800a04456",
+    "name": "keyedReplaysKeepOffsetOrderAndOriginalReservation()",
+    "fullName": "io.github.aditya42.messaging.MessagingIT.keyedReplaysKeepOffsetOrderAndOriginalReservation",
+    "status": "passed",
+    "stage": "finished",
+    "start": 1797412317953,
+    "stop": 1797412321238
+  },
+  {
+    "uuid": "1fd8ae26-576b-483b-bef6-d47ea4532193",
+    "name": "temporaryPublishFailureRetriesOnlyTheAffectedLane()",
+    "fullName": "io.github.aditya42.messaging.MessagingIT.temporaryPublishFailureRetriesOnlyTheAffectedLane",
+    "status": "passed",
+    "stage": "finished",
+    "start": 1797412321243,
+    "stop": 1797412323082
+  },
+  {
+    "uuid": "9bd0f8b0-b560-4950-85a4-ce31506c79f6",
+    "name": "unsupportedEventVersionCannotCreateAnInventoryRecord()",
+    "fullName": "io.github.aditya42.messaging.MessagingIT.unsupportedEventVersionCannotCreateAnInventoryRecord",
+    "status": "passed",
+    "stage": "finished",
+    "start": 1797412323085,
+    "stop": 1797412324434
+  },
+  {
+    "uuid": "fe156308-b88b-4f3f-a11e-9a791d4af4c1",
+    "name": "invalidOrderAndInvalidTraceAreRejectedBeforeSubmission()",
+    "fullName": "io.github.aditya42.messaging.MessagingIT.invalidOrderAndInvalidTraceAreRejectedBeforeSubmission",
+    "status": "passed",
+    "stage": "finished",
+    "start": 1797412324438,
+    "stop": 1797412324676
+  },
+  {
+    "uuid": "524ad691-ea98-4c5f-82d9-ea2d397844b0",
+    "name": "kafkaRestartCatchesUpWithPayment()",
+    "fullName": "io.github.aditya42.messaging.MessagingIT.kafkaRestartCatchesUpWithPayment",
+    "status": "passed",
+    "stage": "finished",
+    "start": 1797412324679,
+    "stop": 1797412325968
+  },
+  {
+    "uuid": "eb0f2184-b5f9-4534-8373-504beb362be8",
+    "name": "concurrentSubmissionsCreateOneLogicalOrderAndTwoDispatches()",
+    "fullName": "io.github.aditya42.messaging.MessagingIT.concurrentSubmissionsCreateOneLogicalOrderAndTwoDispatches",
+    "status": "passed",
+    "stage": "finished",
+    "start": 1797412325972,
+    "stop": 1797412327011
+  },
+  {
+    "uuid": "bb22bf53-1a88-41fe-81dd-15aabfeb69f4",
+    "name": "verifyGeneratedContract(PactVerificationContext) OrderProjections - a v1 order for two books",
+    "fullName": "io.github.aditya42.messaging.OrderProviderIT.verifyGeneratedContract",
+    "status": "passed",
+    "stage": "finished",
+    "start": 1797412327634,
+    "stop": 1797412328321
+  }
+]
