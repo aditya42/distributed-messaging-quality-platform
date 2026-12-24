@@ -41,6 +41,14 @@ public class OrdersApi {
         return quality.summary();
     }
 
+    @ExceptionHandler({com.mongodb.MongoTimeoutException.class,
+            org.springframework.dao.DataAccessResourceFailureException.class,
+            org.springframework.transaction.CannotCreateTransactionException.class})
+    ProblemDetail unavailable() {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.SERVICE_UNAVAILABLE,
+                "Ledger unavailable. Retry with the same order ID.");
+    }
+
     @ExceptionHandler(OrderStore.OrderConflict.class)
     ProblemDetail conflict() {
         return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, "Order ID is already bound to different data");

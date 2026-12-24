@@ -36,17 +36,23 @@ jobs:
             target/evidence.*
             target/verification.json
   compose-smoke:
+    env:
+      COMPOSE_PROJECT_NAME: relay-chaos-${{ github.run_id }}-${{ github.run_attempt }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - run: make demo
+      - name: Verify Kafka and MongoDB outage recovery
+        run: python3 scripts/chaos.py
       - uses: actions/upload-artifact@v4
         with:
           name: compose-smoke-order
           if-no-files-found: error
           retention-days: 14
-          path: target/smoke-order.json
+          path: |
+            target/smoke-order.json
+            target/chaos.json
       - if: failure()
         run: |
           docker compose ps -a
