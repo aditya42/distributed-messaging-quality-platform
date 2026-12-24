@@ -8,7 +8,7 @@ import sys
 import xml.etree.ElementTree as ET
 
 MINIMUM = {"OrderContractTest": 1, "ConsumerTest": 12, "QualityReportTest": 3,
-           "OrderProviderIT": 1, "MessagingIT": 11}
+           "OrderProviderIT": 1, "MessagingIT": 12}
 COUNTERS = {"failure": "failures", "error": "errors", "skipped": "skipped"}
 COMMANDS = {
     "testcontainers": ["mvn", "-B", "-ntp", "-Pintegration", "clean", "verify"],

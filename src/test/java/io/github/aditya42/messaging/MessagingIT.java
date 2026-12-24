@@ -165,7 +165,30 @@ class MessagingIT extends LabInfrastructure {
         } finally {
             listener.start();
         }
-        completed();
+        var receipt = completed().inventory();
+        var partition = new org.apache.kafka.common.TopicPartition(INVENTORY, receipt.partition());
+        try (var admin = org.apache.kafka.clients.admin.Admin.create(
+                java.util.Map.of("bootstrap.servers", servers))) {
+            await().atMost(Duration.ofSeconds(15)).until(() -> {
+                var offsets = admin.listConsumerGroupOffsets("mq-lab.inventory.v1")
+                        .partitionsToOffsetAndMetadata().get(5, TimeUnit.SECONDS);
+                return offsets.containsKey(partition) && offsets.get(partition).offset() > receipt.offset();
+            });
+        }
+    }
+
+    @Test @Feature("Ordering")
+    void lateConflictingCreationCannotReplaceCommittedState() throws Exception {
+        var current = create();
+        var before = completed();
+        var stale = OrderEvent.create(new PlaceOrder(id, "BOOK-9", 1, 499), trace,
+                UUID.randomUUID(), current.createdAtMs() - 1000);
+        assertDeadLetter(codec.encode(stale), key);
+        var after = report.one(id);
+        assertThat(after.order()).isEqualTo(current);
+        assertThat(after.inventory()).isEqualTo(before.inventory());
+        assertThat(after.payment()).isEqualTo(before.payment());
+        assertThat(after.verdict()).isEqualTo(QualityReport.Verdict.PASS);
     }
 
     @Test @Feature("Delivery recovery")

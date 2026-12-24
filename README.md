@@ -61,7 +61,7 @@ The application hosts both listeners and the REST interface in one JVM. Each bro
 
 Use a single verification mode at a time because they write to the same `target` directory. A clean Maven run removes previous generated reports. The isolated Compose verification script deletes only its own temporary service volumes on exit.
 
-Both verification commands collect evidence even when the build fails. The report records the command mode and exit code. A passing run requires all five JUnit suites, at least **28 tests**, zero failures, errors or skips, and a generated message Pact. The check compares Allure method names and invocation counts against JUnit. Every Allure result must have a unique ID and a passing status.
+Both verification commands collect evidence even when the build fails. The report records the command mode and exit code. A passing run requires all five JUnit suites, at least **29 tests**, zero failures, errors or skips, and a generated message Pact. The check compares Allure method names and invocation counts against JUnit. Every Allure result must have a unique ID and a passing status.
 
 Review `target/evidence.md` or `target/evidence.json` first. The raw reports are in `target/surefire-reports/`, `target/failsafe-reports/`, `target/pacts/` and `target/allure-results/`. Run `python3 -m unittest -v scripts.test_evidence` to exercise the evidence checks without Docker.
 
@@ -117,3 +117,24 @@ python3 scripts/evidence.py
 - **Two JMS warnings occur during a negative test.** The payment consumer rolls back the malformed message twice. The third delivery places it in the application dead-letter queue. Check the test verdict.
 - **Testcontainers cannot reach Docker.** Make sure the Docker daemon is running, or use `make verify-compose` to run Maven inside the isolated stack.
 - **A cold start exceeds the demo latency objective.** First inspect the recorded trace, then run `make smoke` again with the services warm. The demo target defaults to 5000 ms and is configurable through `SLA_MS`.
+
+## Controlled outage checks
+
+Use a disposable local Docker engine with port 8092 free. Run the following in one shell.
+The exercise stops Kafka and MongoDB in turn and attempts to restart each in a finally block.
+
+```sh
+export COMPOSE_PROJECT_NAME=relay-chaos-$(date +%s)
+make demo && python3 scripts/chaos.py
+docker compose down -v
+```
+
+The Compose job checks a real failed send, an independent payment, duplicate submission,
+outbox recovery within 90 seconds, and a controlled 503 during a MongoDB read outage.
+See target/chaos.json for time from restart to observed recovery, end-to-end latency and
+missing or duplicate business effects. A LATE order retains its normal SLA violation even
+when the outage recovery check passes. The counters cover this synthetic order only.
+
+MessagingIT also checks committed Kafka offsets after listener restart and quarantines
+an older conflicting creation after the canonical order has settled. This lab has one
+creation per order, so it rejects stale writes rather than reordering a lifecycle stream.
